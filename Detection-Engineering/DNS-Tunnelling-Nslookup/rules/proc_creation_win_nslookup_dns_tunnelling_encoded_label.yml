@@ -1,0 +1,40 @@
+title: Potential DNS Tunnelling Via Nslookup With Long Encoded Subdomain
+id: 80ee1aec-60f3-455c-be01-0cdf47babca8
+status: experimental
+description: |
+    Detects nslookup.exe resolving a hostname whose first label is a long run of base64, base32 or hex characters.
+    Attackers split stolen data into encoded chunks and send each chunk as a subdomain of a domain they control,
+    so the data leaves the network inside ordinary DNS queries (DNS tunnelling / exfiltration over DNS).
+    Written from the TryHackMe SOC Simulator "Phishing Unfolding" scenario, where a reverse-shell PowerShell process
+    exfiltrated a zipped archive as 10 nslookup queries to an attacker domain.
+references:
+    - https://attack.mitre.org/techniques/T1048/003/
+    - https://attack.mitre.org/techniques/T1071/004/
+    - https://github.com/Dagrimes2/cybersecurity-quantum-portfolio/tree/main/SOC-Investigations/Phishing-Unfolding
+author: Dagrimes2
+date: 2026-12-10
+tags:
+    - attack.exfiltration
+    - attack.t1048.003
+    - attack.command-and-control
+    - attack.t1071.004
+    - attack.t1132.001
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        - Image|endswith: '\nslookup.exe'
+        - OriginalFileName: 'nslookup.exe'
+    selection_label:
+        # An argument whose first label is 25+ base64 / base32 / hex characters, followed by a dot.
+        # Matching the argument itself, not the word "nslookup", still works when the binary is renamed
+        # (OriginalFileName catches it in selection_img).
+        # Hyphens and underscores are left out on purpose, so long cloud hostnames
+        # (for example internal-app-1234567890.us-east-1.elb.amazonaws.com) don't match.
+        CommandLine|re: '(?i)\s"?[a-z0-9+/=]{25,}\.[a-z0-9]'
+    condition: all of selection_*
+falsepositives:
+    - Admins or scripts looking up legitimate hostnames that contain a long hash or token (some CDN, DKIM or verification records)
+    - Security tools that test DNS exfiltration controls
+level: medium

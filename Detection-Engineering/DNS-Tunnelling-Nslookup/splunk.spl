@@ -1,0 +1,7 @@
+source="WinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=1 (Image="*\\nslookup.exe" OR OriginalFileName="nslookup.exe")
+| regex CommandLine="(?i)\\s\"?[a-z0-9+/=]{25,}\\.[a-z0-9]"
+
+| bin _time span=5m
+| stats count as event_count by _time Computer
+
+| search event_count >= 3

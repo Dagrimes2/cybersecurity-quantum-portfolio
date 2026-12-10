@@ -1,0 +1,25 @@
+title: DNS Tunnelling Burst - Repeated Nslookup Queries With Encoded Subdomains From One Host
+id: 188fd079-165e-4d77-a90e-27d0c0f6e5a6
+status: experimental
+description: |
+    Correlates the base rule: three or more encoded-subdomain nslookup queries from the same host within five minutes.
+    One long lookup can be a fluke. A burst of them is data being sent out in chunks.
+references:
+    - https://attack.mitre.org/techniques/T1048/003/
+author: Dagrimes2
+date: 2026-12-10
+tags:
+    - attack.exfiltration
+    - attack.t1048.003
+correlation:
+    type: event_count
+    rules:
+        - 80ee1aec-60f3-455c-be01-0cdf47babca8
+    group-by:
+        - Computer
+    timespan: 5m
+    condition:
+        gte: 3
+falsepositives:
+    - Security tools that test DNS exfiltration controls
+level: high

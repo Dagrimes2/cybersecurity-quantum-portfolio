@@ -1,0 +1,43 @@
+BASE RULE (single event)
+  PASS  match  win-3450  TP exfil chunk 1/10 (42 chars)
+  PASS  match  win-3450  TP exfil chunk 2/10 (42 chars)
+  PASS  match  win-3450  TP exfil chunk 3/10 (42 chars)
+  PASS  match  win-3450  TP exfil chunk 4/10 (42 chars)
+  PASS  match  win-3450  TP exfil chunk 5/10 (42 chars)
+  PASS  match  win-3450  TP exfil chunk 6/10 (42 chars)
+  PASS  match  win-3450  TP exfil chunk 7/10 (42 chars)
+  PASS  match  win-3450  TP exfil chunk 8/10 (42 chars)
+  PASS  match  win-3450  TP exfil chunk 9/10 (42 chars)
+  PASS  match  win-3450  TP exfil chunk 10/10 (34 chars)
+  PASS  match  win-3453  TP base32 label + -type=txt
+  PASS  match  win-3453  TP hex label
+  PASS  match  win-3454  TP renamed binary (OriginalFileName)
+  PASS  no     win-3451  FP-check plain domain
+  PASS  no     win-3451  FP-check MX record
+  PASS  no     win-3451  FP-check long AWS ELB hostname
+  PASS  no     win-3451  FP-check DKIM selector
+  PASS  no     win-3451  FP-check reverse lookup
+  PASS  no     win-3451  FP-check interactive mode
+  PASS  no     win-3451  FP-check ping with encoded name (not nslookup)
+  PASS  match  win-3455  Known FP: single CDN hash hostname
+  PASS  no     win-3452  Evasion 20-char chunk 1
+  PASS  no     win-3452  Evasion 20-char chunk 2
+  PASS  no     win-3452  Evasion 20-char chunk 3
+  PASS  no     win-3452  Evasion 20-char chunk 4
+  PASS  no     win-3452  Evasion 20-char chunk 5
+  PASS  no     win-3452  Evasion 20-char chunk 6
+  PASS  no     win-3452  Evasion 20-char chunk 7
+  PASS  no     win-3452  Evasion 20-char chunk 8
+  PASS  no     win-3452  Evasion 20-char chunk 9
+  PASS  no     win-3452  Evasion 20-char chunk 10
+
+BURST RULE (>= 3 in 5 min, by host)
+  PASS  win-3450  alert, 10 events
+  PASS  win-3451  no alert
+  PASS  win-3452  no alert
+  PASS  win-3453  no alert
+  PASS  win-3454  no alert
+  PASS  win-3455  no alert
+
+Chunk lengths: [42, 42, 42, 42, 42, 42, 42, 42, 42, 34]  first chunk starts: UEsDB
+ALL TESTS PASSED
