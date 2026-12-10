@@ -1,0 +1,3 @@
+# Raw inventory reports can hold host and key names. Only redacted "-public" copies get committed.
+crypto-inventory-*.md
+!crypto-inventory-*-public.md
